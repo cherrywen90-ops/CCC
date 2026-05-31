@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运算符与顺序结构 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        .code-block { font-family: "Consolas", "Monaco", "Courier New", monospace; }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn"><i class="fa fa-bars text-xl"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-blue-600 font-medium">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-gray-600 hover:text-blue-600">练习题</a>
+                <a href="notes.html" class="block py-2 text-gray-600 hover:text-blue-600">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-gray-600 hover:text-blue-600">错题本</a>
+                <a href="about.html" class="block py-2 text-gray-600 hover:text-blue-600">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-purple-600 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <span class="font-bold text-xl">3</span>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold">运算符与顺序结构</h1>
+                    <p class="text-purple-100 mt-1">基本运算操作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-white border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-wrap gap-2">
+                <a href="#arithmetic" class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg text-sm font-medium">1. 算术运算符</a>
+                <a href="#assignment" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">2. 赋值运算符</a>
+                <a href="#precedence" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">3. 运算符优先级</a>
+                <a href="#order" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">4. 顺序结构</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <section id="arithmetic" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold mr-3">1</span>
+                算术运算符
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">C语言提供了基本的算术运算符：</p>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white rounded-lg p-4">
+                        <table class="w-full text-sm">
+                            <tr><td class="font-medium text-blue-600">+</td><td>加法</td></tr>
+                            <tr><td class="font-medium text-blue-600">-</td><td>减法</td></tr>
+                            <tr><td class="font-medium text-blue-600">*</td><td>乘法</td></tr>
+                            <tr><td class="font-medium text-blue-600">/</td><td>除法</td></tr>
+                            <tr><td class="font-medium text-blue-600">%</td><td>取余（模运算）</td></tr>
+                        </table>
+                    </div>
+                    <div class="bg-gray-900 rounded-lg p-4">
+                        <pre class="code-block text-green-400 text-sm"><code>#include &lt;stdio.h&gt;
+int main() {
+    int a = 10, b = 3;
+    printf("a + b = %d\\n", a + b);  // 13
+    printf("a - b = %d\\n", a - b);  // 7
+    printf("a * b = %d\\n", a * b);  // 30
+    printf("a / b = %d\\n", a / b);  // 3 (整数除法)
+    printf("a %% b = %d\\n", a % b); // 1
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <p class="text-blue-800 text-sm">
+                        <strong>注意：</strong>整数除法会舍去小数部分，只保留整数部分。取余运算符 % 只能用于整数。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="assignment" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold mr-3">2</span>
+                赋值运算符
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">赋值运算符用于给变量赋值：</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">赋值运算符示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int x = 10;
+    
+    x += 5;   // 等价于 x = x + 5，结果 x = 15
+    printf("x += 5 后: %d\\n", x);
+    
+    x -= 3;   // 等价于 x = x - 3，结果 x = 12
+    printf("x -= 3 后: %d\\n", x);
+    
+    x *= 2;   // 等价于 x = x * 2，结果 x = 24
+    printf("x *= 2 后: %d\\n", x);
+    
+    x /= 4;   // 等价于 x = x / 4，结果 x = 6
+    printf("x /= 4 后: %d\\n", x);
+    
+    x %= 4;   // 等价于 x = x % 4，结果 x = 2
+    printf("x %%= 4 后: %d\\n", x);
+    
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="precedence" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold mr-3">3</span>
+                运算符优先级
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">运算符优先级决定了表达式的计算顺序：</p>
+                <div class="bg-white rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">优先级从高到低：</h4>
+                    <ol class="text-gray-600 text-sm space-y-1">
+                        <li>括号 ()</li>
+                        <li>单目运算符: ++, --, -, !</li>
+                        <li>算术运算符: *, /, % 高于 +, -</li>
+                        <li>关系运算符: >, >=, <, <=</li>
+                        <li>相等运算符: ==, !=</li>
+                        <li>逻辑运算符: && 高于 ||</li>
+                        <li>赋值运算符: =, +=, -=, etc.</li>
+                    </ol>
+                </div>
+                <div class="bg-gray-900 rounded-lg p-4">
+                    <pre class="code-block text-green-400 text-sm"><code>// 示例
+int a = 2 + 3 * 4;   // 结果是 14，先算乘法
+int b = (2 + 3) * 4; // 结果是 20，先算括号里的</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="order" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold mr-3">4</span>
+                顺序结构程序
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">顺序结构是最简单的程序结构，程序按顺序依次执行每一条语句。</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">顺序结构示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // 步骤1：输入数据
+    float radius;
+    printf("请输入圆的半径：");
+    scanf("%f", &radius);
+    
+    // 步骤2：计算面积和周长
+    const float PI = 3.14159;
+    float area = PI * radius * radius;
+    float circumference = 2 * PI * radius;
+    
+    // 步骤3：输出结果
+    printf("圆的面积：%.2f\\n", area);
+    printf("圆的周长：%.2f\\n", circumference);
+    
+    return 0;
+}</code></pre>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">运行结果：</h4>
+                    <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+请输入圆的半径：5
+圆的面积：78.54
+圆的周长：31.42
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="flex justify-center space-x-4 py-8">
+        <a href="chapter2.html" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+            <i class="fa fa-arrow-left mr-2"></i>上一章：变量与数据类型
+        </a>
+        <a href="chapter4.html" class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+            下一章：分支结构 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>循环结构 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        .code-block { font-family: "Consolas", "Monaco", "Courier New", monospace; }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn"><i class="fa fa-bars text-xl"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-blue-600 font-medium">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-gray-600 hover:text-blue-600">练习题</a>
+                <a href="notes.html" class="block py-2 text-gray-600 hover:text-blue-600">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-gray-600 hover:text-blue-600">错题本</a>
+                <a href="about.html" class="block py-2 text-gray-600 hover:text-blue-600">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-indigo-600 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <span class="font-bold text-xl">5</span>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold">循环结构</h1>
+                    <p class="text-indigo-100 mt-1">for、while、do-while</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-white border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-wrap gap-2">
+                <a href="#for" class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg text-sm font-medium">1. for循环</a>
+                <a href="#while" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">2. while循环</a>
+                <a href="#dowhile" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">3. do-while循环</a>
+                <a href="#break" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">4. break与continue</a>
+                <a href="#nestedloop" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200">5. 嵌套循环</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <section id="for" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold mr-3">1</span>
+                for循环
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">for循环适合已知循环次数的情况：</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">for循环示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // 输出1到10
+    for (int i = 1; i <= 10; i++) {
+        printf("%d ", i);
+    }
+    printf("\\n");
+    
+    // 计算1到100的和
+    int sum = 0;
+    for (int i = 1; i <= 100; i++) {
+        sum += i;
+    }
+    printf("1到100的和：%d\\n", sum);
+    
+    return 0;
+}</code></pre>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">for循环结构：</h4>
+                    <p class="text-blue-700 text-sm">
+                        <code class="font-mono">for (初始化; 条件; 更新)</code>
+                    </p>
+                    <ol class="text-blue-700 text-sm mt-2">
+                        <li>初始化：循环开始前执行一次</li>
+                        <li>条件：每次循环前判断，为真执行循环体</li>
+                        <li>更新：每次循环结束后执行</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="while" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold mr-3">2</span>
+                while循环
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">while循环适合循环次数不确定的情况：</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">while循环示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // 输出1到10
+    int i = 1;
+    while (i <= 10) {
+        printf("%d ", i);
+        i++;
+    }
+    printf("\\n");
+    
+    // 求阶乘
+    int n = 5, factorial = 1;
+    while (n > 0) {
+        factorial *= n;
+        n--;
+    }
+    printf("5的阶乘：%d\\n", factorial);
+    
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="dowhile" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold mr-3">3</span>
+                do-while循环
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">do-while循环至少执行一次：</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">do-while循环示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int password;
+    
+    // 至少提示一次输入密码
+    do {
+        printf("请输入密码：");
+        scanf("%d", &password);
+        
+        if (password != 123456) {
+            printf("密码错误，请重新输入！\\n");
+        }
+    } while (password != 123456);
+    
+    printf("密码正确！\\n");
+    
+    return 0;
+}</code></pre>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <p class="text-green-800 text-sm">
+                        <strong>区别：</strong>while先判断后执行，do-while先执行后判断。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="break" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold mr-3">4</span>
+                break与continue
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">break和continue示例</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // break：跳出循环
+    printf("使用break：\\n");
+    for (int i = 1; i <= 10; i++) {
+        if (i == 5) break;  // 当i等于5时跳出循环
+        printf("%d ", i);
+    }
+    printf("\\n");
+    
+    // continue：跳过当前循环
+    printf("使用continue：\\n");
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) continue;  // 跳过偶数
+        printf("%d ", i);
+    }
+    printf("\\n");
+    
+    return 0;
+}</code></pre>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-red-800 mb-2">break</h4>
+                        <p class="text-red-700 text-sm">立即跳出循环，不再执行循环体</p>
+                    </div>
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-yellow-800 mb-2">continue</h4>
+                        <p class="text-yellow-700 text-sm">跳过本次循环剩余语句，继续下一次循环</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nestedloop" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold mr-3">5</span>
+                嵌套循环
+            </h2>
+            <div class="bg-gray-50 rounded-xl p-6">
+                <p class="text-gray-700 mb-4">循环中嵌套另一个循环：</p>
+                <div class="bg-gray-900 rounded-xl overflow-hidden mb-4">
+                    <div class="flex items-center justify-between px-4 py-2 bg-gray-800">
+                        <span class="text-gray-400 text-sm">打印九九乘法表</span>
+                    </div>
+                    <pre class="code-block text-green-400 text-sm p-4"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i <= 9; i++) {       // 外层循环：行
+        for (int j = 1; j <= i; j++) {   // 内层循环：列
+            printf("%d×%d=%d\t", j, i, i*j);
+        }
+        printf("\\n");
+    }
+    return 0;
+}</code></pre>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">输出结果：</h4>
+                    <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+1×1=1
+1×2=2    2×2=4
+1×3=3    2×3=6    3×3=9
+1×4=4    2×4=8    3×4=12    4×4=16
+1×5=5    2×5=10    3×5=15    4×5=20    5×5=25
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="flex justify-center space-x-4 py-8">
+        <a href="chapter4.html" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+            <i class="fa fa-arrow-left mr-2"></i>上一章：分支结构
+        </a>
+        <a href="chapter6.html" class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+            下一章：数组 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

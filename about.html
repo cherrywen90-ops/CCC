@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-gray-600 hover:text-blue-600">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-gray-600 hover:text-blue-600">练习题</a>
+                <a href="notes.html" class="block py-2 text-gray-600 hover:text-blue-600">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-gray-600 hover:text-blue-600">错题本</a>
+                <a href="about.html" class="block py-2 text-blue-600 font-medium">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-gray-600 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl font-bold">关于我们</h1>
+            <p class="text-gray-200 mt-2">了解这个网站的由来和用途</p>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fa fa-info-circle text-gray-600 mr-2"></i>
+                    网站介绍
+                </h2>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    这是一个专为零基础学习者设计的C语言入门学习网站。我们深知学习编程的门槛和挑战，因此致力于提供简单、易懂、温暖的学习体验。
+                </p>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    无论你是大学生还是转行小白，只要你有学习编程的热情，这里就是你开始编程之旅的最佳起点。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">网站特色</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-book text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">循序渐进</h3>
+                    <p class="text-gray-600 text-sm">从基础概念开始，一步步带你入门C语言</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-code text-green-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">在线实践</h3>
+                    <p class="text-gray-600 text-sm">内置在线编译器，无需安装环境即可编写运行代码</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-check-circle text-yellow-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">习题巩固</h3>
+                    <p class="text-gray-600 text-sm">每章配套练习题，及时检验学习效果</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fa fa-question-circle text-gray-600 mr-2"></i>
+                    常见问题
+                </h2>
+                <div class="space-y-4">
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">为什么选择学习C语言？</h3>
+                        <p class="text-gray-600 text-sm">
+                            C语言是编程的基础，很多高级语言都借鉴了C语言的语法。掌握C语言能帮助你更好地理解计算机底层原理，为学习其他编程语言打下坚实基础。
+                        </p>
+                    </div>
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">需要什么基础才能学习？</h3>
+                        <p class="text-gray-600 text-sm">
+                            本网站专为零基础学习者设计，你只需要会使用电脑、会打字即可开始学习。我们会从最基础的概念讲起，循序渐进。
+                        </p>
+                    </div>
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">在线编译器需要安装吗？</h3>
+                        <p class="text-gray-600 text-sm">
+                            不需要！在线编译器完全基于浏览器运行，你只需要打开网页就可以编写和运行C语言代码，非常方便。
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-2">学习进度会保存吗？</h3>
+                        <p class="text-gray-600 text-sm">
+                            笔记和错题本数据保存在浏览器的本地存储中，换设备或清除浏览器缓存会导致数据丢失。建议定期导出重要笔记。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-blue-600 text-white">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-4">开始你的C语言学习之旅</h2>
+            <p class="text-blue-100 mb-6">从零基础到掌握C语言，只需一步之遥</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="outline.html" class="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors">
+                    <i class="fa fa-book mr-2"></i>开始学习
+                </a>
+                <a href="compiler.html" class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-400 transition-colors">
+                    <i class="fa fa-code mr-2"></i>在线编程
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+            <p class="text-xs mt-2 text-gray-500">© 2024 C语言入门学习网. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

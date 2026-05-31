@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习题 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover { transform: translateY(-2px); }
+        .question-card { transition: all 0.3s ease; }
+        .question-card:hover { box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+        .answer-btn { transition: all 0.2s ease; }
+        .answer-btn:hover { background-color: #1d4ed8; }
+        .option-btn { transition: all 0.2s ease; }
+        .option-btn:hover { background-color: #eff6ff; border-color: #3b82f6; }
+        .option-btn.selected { background-color: #eff6ff; border-color: #3b82f6; }
+        .option-btn.correct { background-color: #dcfce7; border-color: #22c55e; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #ef4444; }
+        .chapter-tab.active { background-color: #dbeafe; color: #2563eb; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn"><i class="fa fa-bars text-xl"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-gray-600 hover:text-blue-600">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-blue-600 font-medium">练习题</a>
+                <a href="notes.html" class="block py-2 text-gray-600 hover:text-blue-600">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-gray-600 hover:text-blue-600">错题本</a>
+                <a href="about.html" class="block py-2 text-gray-600 hover:text-blue-600">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-blue-600 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl font-bold">练习题</h1>
+            <p class="text-blue-100 mt-2">每章配套练习题，巩固所学知识</p>
+        </div>
+    </section>
+
+    <section class="py-4 bg-white border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-wrap gap-2">
+                <button class="chapter-tab px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm font-medium active" data-chapter="1">第1章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="2">第2章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="3">第3章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="4">第4章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="5">第5章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="6">第6章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="7">第7章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="8">第8章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="9">第9章</button>
+                <button class="chapter-tab px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" data-chapter="10">第10章</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div id="questionsContainer">
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        const questionsData = {
+            1: [
+                {
+                    type: '选择题',
+                    question: '以下哪个是C语言的主函数？',
+                    options: ['A. void main()', 'B. int main()', 'C. main()', 'D. function main()'],
+                    answer: 'B',
+                    explanation: '在C语言中，标准的主函数定义是 int main()。返回类型 int 表示函数返回一个整数，通常返回0表示程序正常结束。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个头文件包含了printf函数？',
+                    options: ['A. #include <stdlib.h>', 'B. #include <stdio.h>', 'C. #include <math.h>', 'D. #include <string.h>'],
+                    answer: 'B',
+                    explanation: 'stdio.h 是标准输入输出头文件，包含了 printf、scanf 等输入输出函数。'
+                },
+                {
+                    type: '填空题',
+                    question: 'C语言程序的执行入口是____函数。',
+                    answer: 'main',
+                    explanation: '所有C语言程序都从 main() 函数开始执行。'
+                },
+                {
+                    type: '编程题',
+                    question: '编写一个程序，输出 "我喜欢学习C语言！"',
+                    code: '#include <stdio.h>\n\nint main() {\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    printf("我喜欢学习C语言！\\n");\n    return 0;\n}',
+                    explanation: '使用 printf 函数输出字符串，注意字符串需要用双引号包围，末尾的 \\n 表示换行。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个符号用于表示单行注释？',
+                    options: ['A. /* */', 'B. //', 'C. #', 'D. --'],
+                    answer: 'B',
+                    explanation: '// 用于单行注释，从 // 开始到行尾的内容都会被编译器忽略。/* */ 用于多行注释。'
+                }
+            ],
+            2: [
+                {
+                    type: '选择题',
+                    question: '以下哪个关键字用于声明整型变量？',
+                    options: ['A. float', 'B. int', 'C. char', 'D. double'],
+                    answer: 'B',
+                    explanation: 'int 用于声明整型变量，如：int age = 18;'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是合法的变量名？',
+                    options: ['A. 2name', 'B. my-name', 'C. _score', 'D. int'],
+                    answer: 'C',
+                    explanation: '变量名只能由字母、数字和下划线组成，且不能以数字开头。int 是关键字，不能用作变量名。'
+                },
+                {
+                    type: '填空题',
+                    question: 'float类型占用的字节数是____。',
+                    answer: '4',
+                    explanation: 'float（单精度浮点型）占用4个字节（32位），double（双精度浮点型）占用8个字节。'
+                },
+                {
+                    type: '选择题',
+                    question: '使用scanf函数时，需要在变量前加什么符号？',
+                    options: ['A. *', 'B. &', 'C. @', 'D. #'],
+                    answer: 'B',
+                    explanation: '使用scanf时，需要在变量前加 & 符号，表示取变量的地址，如：scanf("%d", &age);'
+                },
+                {
+                    type: '编程题',
+                    question: '编写程序，从键盘输入一个整数并输出',
+                    code: '#include <stdio.h>\n\nint main() {\n    int num;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    int num;\n    printf("请输入一个整数：");\n    scanf("%d", &num);\n    printf("你输入的整数是：%d\\n", num);\n    return 0;\n}',
+                    explanation: '使用 scanf("%d", &num) 获取用户输入的整数，使用 printf 输出。注意 & 符号是必需的。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个格式符用于输出字符？',
+                    options: ['A. %d', 'B. %f', 'C. %c', 'D. %s'],
+                    answer: 'C',
+                    explanation: '%c 用于输出单个字符，%s 用于输出字符串。'
+                }
+            ],
+            3: [
+                {
+                    type: '选择题',
+                    question: '以下哪个运算符用于求两个数的余数？',
+                    options: ['A. /', 'B. %', 'C. *', 'D. +'],
+                    answer: 'B',
+                    explanation: '% 是取模运算符（求余数），如 10 % 3 = 1。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个运算符的优先级最高？',
+                    options: ['A. +', 'B. -', 'C. *', 'D. ='],
+                    answer: 'C',
+                    explanation: '算术运算符中，* / % 的优先级高于 + -。'
+                },
+                {
+                    type: '填空题',
+                    question: '表达式 15 / 4 的结果是____。',
+                    answer: '3',
+                    explanation: '整数除法只保留整数部分，15 / 4 = 3.75，取整后为3。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是赋值运算符？',
+                    options: ['A. ==', 'B. =', 'C. !=', 'D. >='],
+                    answer: 'B',
+                    explanation: '= 是赋值运算符，== 是相等比较运算符。'
+                },
+                {
+                    type: '编程题',
+                    question: '编写程序，计算并输出两个整数（10和3）的和、差、积、商和余数',
+                    code: '#include <stdio.h>\n\nint main() {\n    int a = 10, b = 3;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    int a = 10, b = 3;\n    printf("和：%d\\n", a + b);\n    printf("差：%d\\n", a - b);\n    printf("积：%d\\n", a * b);\n    printf("商：%d\\n", a / b);\n    printf("余数：%d\\n", a % b);\n    return 0;\n}',
+                    explanation: '使用算术运算符 + - * / % 分别计算和、差、积、商和余数。'
+                },
+                {
+                    type: '选择题',
+                    question: '表达式 17 % 5 的值是多少？',
+                    options: ['A. 2', 'B. 3', 'C. 12', 'D. 1'],
+                    answer: 'A',
+                    explanation: '17除以5等于3余2，所以 17 % 5 = 2。'
+                }
+            ],
+            4: [
+                {
+                    type: '选择题',
+                    question: '以下哪个关键字用于实现条件判断？',
+                    options: ['A. for', 'B. while', 'C. if', 'D. switch'],
+                    answer: 'C',
+                    explanation: 'if 是条件判断关键字，for/while 是循环关键字。'
+                },
+                {
+                    type: '选择题',
+                    question: '判断a是否在1到10之间（含），以下哪个条件正确？',
+                    options: ['A. a >= 1 && a <= 10', 'B. a > 1 || a < 10', 'C. a >= 1 | a <= 10', 'D. a > 1 && a < 10'],
+                    answer: 'A',
+                    explanation: '表示"并且"需要使用 && 运算符，表示"或者"使用 || 运算符。'
+                },
+                {
+                    type: '填空题',
+                    question: 'switch语句中，用于结束一个case的关键字是____。',
+                    answer: 'break',
+                    explanation: 'break 用于跳出 switch 语句，如果没有 break，会继续执行下一个 case。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个运算符表示"不等于"？',
+                    options: ['A. =', 'B. ==', 'C. !=', 'D. <>'],
+                    answer: 'C',
+                    explanation: '!= 表示不等于，== 表示等于。'
+                },
+                {
+                    type: '编程题',
+                    question: '编写程序，判断一个整数是正数、负数还是零',
+                    code: '#include <stdio.h>\n\nint main() {\n    int num = 5;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    int num = 5;\n    if (num > 0) {\n        printf("正数\\n");\n    } else if (num < 0) {\n        printf("负数\\n");\n    } else {\n        printf("零\\n");\n    }\n    return 0;\n}',
+                    explanation: '使用 if-else if-else 结构判断正数、负数和零。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是逻辑"与"运算符？',
+                    options: ['A. ||', 'B. &&', 'C. !', 'D. &'],
+                    answer: 'B',
+                    explanation: '&& 是逻辑与运算符，|| 是逻辑或运算符，! 是逻辑非运算符。'
+                }
+            ],
+            5: [
+                {
+                    type: '选择题',
+                    question: '以下哪个关键字用于创建循环？',
+                    options: ['A. if', 'B. switch', 'C. for', 'D. break'],
+                    answer: 'C',
+                    explanation: 'for 是循环关键字，break 用于跳出循环。'
+                },
+                {
+                    type: '填空题',
+                    question: 'for循环中，初始化、条件判断、更新 三部分用____分隔。',
+                    answer: ';（分号）',
+                    explanation: 'for循环语法：for(初始化; 条件; 更新)，各部分用分号分隔。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下代码的输出是什么？\nfor(int i=1; i<=3; i++) printf("%d", i);',
+                    options: ['A. 123', 'B. 012', 'C. 111', 'D. 321'],
+                    answer: 'A',
+                    explanation: '循环从i=1开始，到i=3结束，依次输出1、2、3。'
+                },
+                {
+                    type: '选择题',
+                    question: 'break关键字的作用是？',
+                    options: ['A. 跳过本次循环', 'B. 结束整个循环', 'C. 开始下一次循环', 'D. 结束程序'],
+                    answer: 'B',
+                    explanation: 'break 用于立即结束整个循环，continue 用于跳过本次循环。'
+                },
+                {
+                    type: '编程题',
+                    question: '使用循环计算1到100的累加和',
+                    code: '#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    // 请在此处编写代码\n    \n    printf("1到100的和：%d\\n", sum);\n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 100; i++) {\n        sum += i;\n    }\n    printf("1到100的和：%d\\n", sum);\n    return 0;\n}',
+                    explanation: '使用for循环从1累加到100，每次将i加到sum中。'
+                },
+                {
+                    type: '选择题',
+                    question: 'while循环和do-while循环的主要区别是？',
+                    options: ['A. 没有区别', 'B. while先判断后执行，do-while先执行后判断', 'C. do-while执行更快', 'D. while可以无限循环'],
+                    answer: 'B',
+                    explanation: 'do-while 至少会执行一次循环体，因为条件判断在循环体之后。'
+                }
+            ],
+            6: [
+                {
+                    type: '选择题',
+                    question: '数组的下标从多少开始？',
+                    options: ['A. 0', 'B. 1', 'C. 2', 'D. 任意值'],
+                    answer: 'A',
+                    explanation: 'C语言中数组的下标从0开始，所以长度为5的数组，下标是0到4。'
+                },
+                {
+                    type: '填空题',
+                    question: '声明一个包含10个整数的数组，正确的写法是____。',
+                    answer: 'int arr[10];',
+                    explanation: '数组声明格式：数据类型 数组名[长度];'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是访问数组第3个元素的方式？',
+                    options: ['A. arr[2]', 'B. arr[3]', 'C. arr(2)', 'D. arr.3'],
+                    answer: 'A',
+                    explanation: '数组下标从0开始，所以第3个元素的下标是2，即arr[2]。'
+                },
+                {
+                    type: '编程题',
+                    question: '定义一个数组存储5个学生的成绩，计算平均分',
+                    code: '#include <stdio.h>\n\nint main() {\n    int scores[5] = {90, 85, 92, 78, 88};\n    float avg;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    int scores[5] = {90, 85, 92, 78, 88};\n    float avg;\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        sum += scores[i];\n    }\n    avg = sum / 5.0;\n    printf("平均分：%.1f\\n", avg);\n    return 0;\n}',
+                    explanation: '使用for循环累加所有成绩，然后除以人数。注意除以5.0得到浮点数结果。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是二维数组的正确声明？',
+                    options: ['A. int arr[3][4];', 'B. int arr[3, 4];', 'C. int arr[3];[4]', 'D. int (arr)[3][4];'],
+                    answer: 'A',
+                    explanation: '二维数组声明格式：数据类型 数组名[行数][列数];'
+                },
+                {
+                    type: '填空题',
+                    question: '对于 int arr[5] = {1, 2, 3};，arr[3]的值是____。',
+                    answer: '0',
+                    explanation: '数组初始化时，未赋值的元素默认为0，所以arr[3]、arr[4]都是0。'
+                }
+            ],
+            7: [
+                {
+                    type: '选择题',
+                    question: '函数定义中，哪个关键字表示没有返回值？',
+                    options: ['A. null', 'B. void', 'C. empty', 'D. no'],
+                    answer: 'B',
+                    explanation: 'void 表示空类型，用于函数定义时表示没有返回值。'
+                },
+                {
+                    type: '填空题',
+                    question: '函数的返回类型写在函数名的____（前/后）。',
+                    answer: '前',
+                    explanation: '函数定义格式：返回类型 函数名(参数列表) { 函数体 }'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是正确的函数声明？',
+                    options: ['A. void function int()', 'B. int void function()', 'C. void function()', 'D. function void()'],
+                    answer: 'C',
+                    explanation: '函数声明格式：返回类型 函数名(参数列表);'
+                },
+                {
+                    type: '编程题',
+                    question: '编写一个函数，计算两个整数的最大值',
+                    code: '#include <stdio.h>\n\n// 请在此处声明函数\n\nint main() {\n    int a = 10, b = 20;\n    printf("最大值：%d\\n", max(a, b));\n    return 0;\n}\n\n// 请在此处定义函数',
+                    answerCode: '#include <stdio.h>\n\nint max(int a, int b) {\n    if (a > b) {\n        return a;\n    } else {\n        return b;\n    }\n}\n\nint main() {\n    int a = 10, b = 20;\n    printf("最大值：%d\\n", max(a, b));\n    return 0;\n}',
+                    explanation: '定义一个返回较大值的函数，使用if-else判断并返回结果。'
+                },
+                {
+                    type: '选择题',
+                    question: '函数调用时，实参和形参之间是哪种传递方式？',
+                    options: ['A. 地址传递', 'B. 值传递', 'C. 引用传递', 'D. 名称传递'],
+                    answer: 'B',
+                    explanation: 'C语言中，函数参数默认是值传递，即传递实参的副本给形参。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个关键字用于将值返回给调用者？',
+                    options: ['A. give', 'B. back', 'C. return', 'D. output'],
+                    answer: 'C',
+                    explanation: 'return 语句用于将值返回给函数的调用者，并结束函数执行。'
+                }
+            ],
+            8: [
+                {
+                    type: '选择题',
+                    question: '指针变量存储的是什么？',
+                    options: ['A. 数据的值', 'B. 数据的地址', 'C. 数据的大小', 'D. 数据的类型'],
+                    answer: 'B',
+                    explanation: '指针变量存储的是另一个变量的内存地址。'
+                },
+                {
+                    type: '填空题',
+                    question: '定义一个指向int类型变量的指针，正确的写法是____。',
+                    answer: 'int *p;',
+                    explanation: '指针声明格式：数据类型 *指针变量名;'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个运算符用于获取变量的地址？',
+                    options: ['A. *', 'B. &', 'C. @', 'D. #'],
+                    answer: 'B',
+                    explanation: '& 是取地址运算符，* 是解引用运算符。'
+                },
+                {
+                    type: '编程题',
+                    question: '使用指针交换两个整数的值',
+                    code: '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // 请在此处编写代码\n}\n\nint main() {\n    int x = 10, y = 20;\n    printf("交换前：x=%d, y=%d\\n", x, y);\n    swap(&x, &y);\n    printf("交换后：x=%d, y=%d\\n", x, y);\n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 10, y = 20;\n    printf("交换前：x=%d, y=%d\\n", x, y);\n    swap(&x, &y);\n    printf("交换后：x=%d, y=%d\\n", x, y);\n    return 0;\n}',
+                    explanation: '使用指针作为函数参数，在函数内通过解引用 *a 和 *b 直接修改外部变量的值。'
+                },
+                {
+                    type: '选择题',
+                    question: '对于数组，数组名代表什么？',
+                    options: ['A. 数组第一个元素的值', 'B. 数组第一个元素的地址', 'C. 整个数组', 'D. 数组的长度'],
+                    answer: 'B',
+                    explanation: '数组名代表数组首元素的地址，即 &arr[0]。'
+                },
+                {
+                    type: '填空题',
+                    question: '语句 printf("%d", *p); 的作用是____。',
+                    answer: '输出指针p所指向地址中存储的值',
+                    explanation: '*p 是解引用操作，获取p所指向地址中存储的值。'
+                }
+            ],
+            9: [
+                {
+                    type: '选择题',
+                    question: '结构体的定义使用哪个关键字？',
+                    options: ['A. struct', 'B. structure', 'C. type', 'D. class'],
+                    answer: 'A',
+                    explanation: 'C语言中使用 struct 关键字定义结构体。'
+                },
+                {
+                    type: '填空题',
+                    question: '访问结构体成员使用的运算符是____。',
+                    answer: '.（点号）',
+                    explanation: '使用结构体变量访问成员：结构体变量.成员名'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个是正确的结构体定义？',
+                    options: ['A. struct Student { int age; };', 'B. struct { int age };', 'C. Student { int age; };', 'D. struct Student { int age }'],
+                    answer: 'A',
+                    explanation: '结构体定义格式：struct 结构体名 { 成员列表; };'
+                },
+                {
+                    type: '编程题',
+                    question: '定义一个学生结构体，包含姓名和年龄，输出学生信息',
+                    code: '#include <stdio.h>\n#include <string.h>\n\n// 请在此处定义结构体\n\nint main() {\n    struct Student stu;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[20];\n    int age;\n};\n\nint main() {\n    struct Student stu;\n    strcpy(stu.name, "张三");\n    stu.age = 18;\n    printf("姓名：%s，年龄：%d\\n", stu.name, stu.age);\n    return 0;\n}',
+                    explanation: '定义结构体，使用strcpy赋值字符串（不能用=直接赋值），使用点号访问成员。'
+                },
+                {
+                    type: '选择题',
+                    question: '结构体指针访问成员应该使用哪个运算符？',
+                    options: ['A. .', 'B. ->', 'C. *', 'D. &'],
+                    answer: 'B',
+                    explanation: '结构体指针使用 -> 运算符访问成员，等价于 (*p).member'
+                },
+                {
+                    type: '填空题',
+                    question: '对于 struct Student *p;，访问name成员应写为____。',
+                    answer: 'p->name',
+                    explanation: '使用 -> 运算符：p->name 等价于 (*p).name'
+                }
+            ],
+            10: [
+                {
+                    type: '选择题',
+                    question: '打开文件使用的函数是？',
+                    options: ['A. fclose()', 'B. fopen()', 'C. fread()', 'D. fwrite()'],
+                    answer: 'B',
+                    explanation: 'fopen() 用于打开文件，fclose() 用于关闭文件。'
+                },
+                {
+                    type: '填空题',
+                    question: '"w" 模式打开文件，如果文件存在会____。',
+                    answer: '覆盖原有内容',
+                    explanation: '"w" 模式会创建新文件或覆盖已存在的文件。'
+                },
+                {
+                    type: '选择题',
+                    question: '以下哪个函数用于写入字符到文件？',
+                    options: ['A. fputs()', 'B. fputc()', 'C. fprintf()', 'D. fgets()'],
+                    answer: 'B',
+                    explanation: 'fputc() 写入单个字符，fputs() 写入字符串，fprintf() 格式化写入。'
+                },
+                {
+                    type: '编程题',
+                    question: '编写程序，向文件写入一句话"Hello, C语言!"',
+                    code: '#include <stdio.h>\n\nint main() {\n    FILE *fp;\n    // 请在此处编写代码\n    \n    return 0;\n}',
+                    answerCode: '#include <stdio.h>\n\nint main() {\n    FILE *fp;\n    fp = fopen("test.txt", "w");\n    if (fp == NULL) {\n        printf("文件打开失败！\\n");\n        return 1;\n    }\n    fprintf(fp, "Hello, C语言！\\n");\n    fclose(fp);\n    printf("写入成功！\\n");\n    return 0;\n}',
+                    explanation: '使用 fopen 打开文件，检查是否成功，使用 fprintf 写入内容，最后用 fclose 关闭文件。'
+                },
+                {
+                    type: '选择题',
+                    question: '读取文件结束的标志是？',
+                    options: ['A. 0', 'B. NULL', 'C. EOF', 'D. END'],
+                    answer: 'C',
+                    explanation: 'EOF (End of File) 表示文件结束，常用于循环判断。'
+                },
+                {
+                    type: '选择题',
+                    question: '关闭文件的函数是？',
+                    options: ['A. fclose()', 'B. fopen()', 'C. fstop()', 'D. close()'],
+                    answer: 'A',
+                    explanation: '使用 fclose() 关闭文件，这是一个好习惯，可以确保数据写入磁盘。'
+                }
+            ]
+        };
+
+        function renderQuestions(chapter) {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            const questions = questionsData[chapter] || [];
+            let questionIndex = 1;
+            
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card bg-white rounded-xl p-6 mb-4';
+                
+                if (q.type === '选择题') {
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">${questionIndex}</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">选择题</span>
+                            </div>
+                            <span class="text-gray-400 text-sm">第${chapter}章</span>
+                        </div>
+                        <p class="text-gray-800 mb-4">${q.question.replace(/\n/g, '<br>')}</p>
+                        <div class="space-y-2 mb-4">
+                            ${q.options.map(opt => `
+                                <button class="option-btn w-full px-4 py-3 border border-gray-200 rounded-lg text-left hover:bg-gray-50" data-question="${chapter}-${idx}" data-option="${opt.split('.')[0]}">
+                                    <span class="font-medium text-blue-600 mr-2">${opt.split('.')[0]}.</span> ${opt.split('.')[1]}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="answer-section hidden">
+                            <div class="bg-green-50 rounded-lg p-4 mb-2">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fa fa-check-circle text-green-600"></i>
+                                    <span class="font-semibold text-green-800">正确答案：${q.answer}</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>解析：</strong>${q.explanation}
+                                </p>
+                            </div>
+                            <button class="add-wrong-btn px-3 py-1 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition-colors" data-question="${q.question}">
+                                <i class="fa fa-bookmark mr-1"></i>加入错题本
+                            </button>
+                        </div>
+                        <button class="answer-btn mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fa fa-eye mr-2"></i>查看答案
+                        </button>
+                    `;
+                } else if (q.type === '填空题') {
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">${questionIndex}</span>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded">填空题</span>
+                            </div>
+                            <span class="text-gray-400 text-sm">第${chapter}章</span>
+                        </div>
+                        <p class="text-gray-800 mb-4">${q.question}</p>
+                        <div class="answer-section hidden">
+                            <div class="bg-green-50 rounded-lg p-4 mb-2">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fa fa-check-circle text-green-600"></i>
+                                    <span class="font-semibold text-green-800">正确答案：${q.answer}</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>解析：</strong>${q.explanation}
+                                </p>
+                            </div>
+                            <button class="add-wrong-btn px-3 py-1 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition-colors" data-question="${q.question}">
+                                <i class="fa fa-bookmark mr-1"></i>加入错题本
+                            </button>
+                        </div>
+                        <button class="answer-btn mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fa fa-eye mr-2"></i>查看答案
+                        </button>
+                    `;
+                } else if (q.type === '编程题') {
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">${questionIndex}</span>
+                                <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded">编程题</span>
+                            </div>
+                            <span class="text-gray-400 text-sm">第${chapter}章</span>
+                        </div>
+                        <p class="text-gray-800 mb-4">${q.question}</p>
+                        <div class="bg-gray-900 rounded-lg p-4 mb-4">
+                            <pre class="text-green-400 font-mono text-sm">${q.code}</pre>
+                        </div>
+                        <div class="answer-section hidden">
+                            <div class="bg-green-50 rounded-lg p-4 mb-2">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fa fa-check-circle text-green-600"></i>
+                                    <span class="font-semibold text-green-800">参考答案：</span>
+                                </div>
+                                <div class="bg-gray-900 rounded-lg p-4">
+                                    <pre class="text-green-400 font-mono text-sm">${q.answerCode}</pre>
+                                </div>
+                                <p class="text-gray-600 text-sm mt-3">
+                                    <strong>解析：</strong>${q.explanation}
+                                </p>
+                            </div>
+                            <button class="add-wrong-btn px-3 py-1 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition-colors" data-question="${q.question}">
+                                <i class="fa fa-bookmark mr-1"></i>加入错题本
+                            </button>
+                        </div>
+                        <button class="answer-btn mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fa fa-eye mr-2"></i>查看答案
+                        </button>
+                    `;
+                }
+                
+                container.appendChild(card);
+                questionIndex++;
+            });
+            
+            initEventListeners();
+        }
+
+        function initEventListeners() {
+            const answerBtns = document.querySelectorAll('.answer-btn');
+            answerBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const answerSection = this.previousElementSibling;
+                    answerSection.classList.toggle('hidden');
+                    
+                    if (!answerSection.classList.contains('hidden')) {
+                        this.innerHTML = '<i class="fa fa-eye-slash mr-2"></i>隐藏答案';
+                    } else {
+                        this.innerHTML = '<i class="fa fa-eye mr-2"></i>查看答案';
+                    }
+                });
+            });
+
+            const optionBtns = document.querySelectorAll('.option-btn');
+            optionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    const selectedOption = this.getAttribute('data-option');
+                    const [chapter, idx] = questionId.split('-');
+                    const correctAnswer = questionsData[chapter][parseInt(idx)].answer;
+                    
+                    const options = document.querySelectorAll(`[data-question="${questionId}"]`);
+                    options.forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'wrong');
+                    });
+                    
+                    this.classList.add('selected');
+                    
+                    if (selectedOption === correctAnswer) {
+                        setTimeout(() => {
+                            this.classList.remove('selected');
+                            this.classList.add('correct');
+                        }, 300);
+                    } else {
+                        setTimeout(() => {
+                            this.classList.remove('selected');
+                            this.classList.add('wrong');
+                            options.forEach(opt => {
+                                if (opt.getAttribute('data-option') === correctAnswer) {
+                                    opt.classList.add('correct');
+                                }
+                            });
+                        }, 300);
+                    }
+                });
+            });
+
+            const addWrongBtns = document.querySelectorAll('.add-wrong-btn');
+            addWrongBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionText = this.getAttribute('data-question');
+                    const chapter = this.closest('.question-card').querySelector('.text-gray-400').textContent;
+                    
+                    const wrongItem = {
+                        id: Date.now(),
+                        chapter: chapter,
+                        question: questionText,
+                        addedAt: new Date().toLocaleString('zh-CN')
+                    };
+                    
+                    const wrongBook = JSON.parse(localStorage.getItem('wrongBook') || '[]');
+                    wrongBook.push(wrongItem);
+                    localStorage.setItem('wrongBook', JSON.stringify(wrongBook));
+                    
+                    alert('已加入错题本！');
+                });
+            });
+        }
+
+        const chapterTabs = document.querySelectorAll('.chapter-tab');
+        chapterTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                chapterTabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.classList.remove('bg-blue-100', 'text-blue-700');
+                    t.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                
+                this.classList.add('active');
+                this.classList.add('bg-blue-100', 'text-blue-700');
+                this.classList.remove('bg-gray-100', 'text-gray-700');
+                
+                const chapter = this.getAttribute('data-chapter');
+                renderQuestions(chapter);
+            });
+        });
+
+        renderQuestions(1);
+    </script>
+</body>
+</html>

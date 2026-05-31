@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的笔记 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        .note-card {
+            transition: all 0.3s ease;
+        }
+        .note-card:hover {
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        .save-btn {
+            transition: all 0.2s ease;
+        }
+        .save-btn:hover {
+            background-color: #1d4ed8;
+        }
+        .delete-btn {
+            transition: all 0.2s ease;
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-gray-600 hover:text-blue-600">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-gray-600 hover:text-blue-600">练习题</a>
+                <a href="notes.html" class="block py-2 text-blue-600 font-medium">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-gray-600 hover:text-blue-600">错题本</a>
+                <a href="about.html" class="block py-2 text-gray-600 hover:text-blue-600">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-yellow-500 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl font-bold">我的笔记</h1>
+            <p class="text-yellow-100 mt-2">记录学习过程中的知识点和心得</p>
+        </div>
+    </section>
+
+    <section class="py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fa fa-pencil-square-o text-yellow-600 mr-2"></i>
+                    新建笔记
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">笔记标题</label>
+                        <input type="text" id="noteTitle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500" placeholder="输入笔记标题">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">关联章节</label>
+                        <select id="noteChapter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500">
+                            <option value="">选择章节</option>
+                            <option value="第0章">第0章：入门准备</option>
+                            <option value="第1章">第1章：Hello World</option>
+                            <option value="第2章">第2章：变量与数据类型</option>
+                            <option value="第3章">第3章：运算符与顺序结构</option>
+                            <option value="第4章">第4章：分支结构</option>
+                            <option value="第5章">第5章：循环结构</option>
+                            <option value="第6章">第6章：数组</option>
+                            <option value="第7章">第7章：函数</option>
+                            <option value="第8章">第8章：指针</option>
+                            <option value="第9章">第9章：结构体</option>
+                            <option value="第10章">第10章：文件操作</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">笔记内容</label>
+                        <textarea id="noteContent" class="w-full h-40 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 resize-none" placeholder="在这里记录你的学习笔记..."></textarea>
+                    </div>
+                    <button id="saveNote" class="save-btn px-6 py-3 bg-yellow-500 text-white font-semibold rounded-lg hover:bg-yellow-600 transition-colors">
+                        <i class="fa fa-save mr-2"></i>保存笔记
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fa fa-book-open text-yellow-600 mr-2"></i>
+                我的笔记列表
+                <span class="ml-2 px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full" id="notesCount">0</span>
+            </h2>
+            
+            <div id="notesList" class="space-y-4">
+                <div class="bg-white rounded-xl p-4 text-center text-gray-500">
+                    <i class="fa fa-file-text-o text-4xl mb-2"></i>
+                    <p>暂无笔记，开始记录你的学习心得吧！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        function loadNotes() {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            const notesList = document.getElementById('notesList');
+            const notesCount = document.getElementById('notesCount');
+            
+            notesCount.textContent = notes.length;
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = `
+                    <div class="bg-white rounded-xl p-4 text-center text-gray-500">
+                        <i class="fa fa-file-text-o text-4xl mb-2"></i>
+                        <p>暂无笔记，开始记录你的学习心得吧！</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            notesList.innerHTML = notes.map(note => `
+                <div class="note-card bg-white rounded-xl p-6">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h3 class="text-lg font-semibold text-gray-800">${note.title}</h3>
+                                ${note.chapter ? `<span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded">${note.chapter}</span>` : ''}
+                            </div>
+                            <p class="text-gray-600 mb-3">${note.content.substring(0, 100)}${note.content.length > 100 ? '...' : ''}</p>
+                            <p class="text-gray-400 text-sm">${note.createdAt}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="edit-note-btn px-3 py-1 bg-blue-100 text-blue-600 rounded hover:bg-blue-200 transition-colors" data-id="${note.id}">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="delete-note-btn px-3 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors" data-id="${note.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('saveNote').addEventListener('click', function() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const chapter = document.getElementById('noteChapter').value;
+            const content = document.getElementById('noteContent').value.trim();
+            
+            if (!title || !content) {
+                alert('请填写笔记标题和内容！');
+                return;
+            }
+            
+            const note = {
+                id: Date.now(),
+                title: title,
+                chapter: chapter,
+                content: content,
+                createdAt: new Date().toLocaleString('zh-CN')
+            };
+            
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            notes.unshift(note);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteChapter').value = '';
+            document.getElementById('noteContent').value = '';
+            
+            loadNotes();
+            alert('笔记保存成功！');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.delete-note-btn')) {
+                const id = parseInt(e.target.closest('.delete-note-btn').getAttribute('data-id'));
+                
+                if (confirm('确定要删除这条笔记吗？')) {
+                    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+                    const filteredNotes = notes.filter(note => note.id !== id);
+                    localStorage.setItem('notes', JSON.stringify(filteredNotes));
+                    loadNotes();
+                }
+            }
+        });
+
+        loadNotes();
+    </script>
+</body>
+</html>

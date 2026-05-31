@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题本 - C语言零基础入门学习网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        .wrong-card {
+            transition: all 0.3s ease;
+        }
+        .wrong-card:hover {
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+        }
+        .delete-btn {
+            transition: all 0.2s ease;
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-code text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">C语言入门</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">首页</a>
+                    <a href="outline.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">课程大纲</a>
+                    <a href="compiler.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">在线编译器</a>
+                    <a href="exercises.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">练习题</a>
+                    <a href="notes.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">我的笔记</a>
+                    <a href="wrongbook.html" class="nav-link text-blue-600 font-medium">错题本</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">关于我们</a>
+                </div>
+                <button class="md:hidden text-gray-600" id="mobileMenuBtn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">首页</a>
+                <a href="outline.html" class="block py-2 text-gray-600 hover:text-blue-600">课程大纲</a>
+                <a href="compiler.html" class="block py-2 text-gray-600 hover:text-blue-600">在线编译器</a>
+                <a href="exercises.html" class="block py-2 text-gray-600 hover:text-blue-600">练习题</a>
+                <a href="notes.html" class="block py-2 text-gray-600 hover:text-blue-600">我的笔记</a>
+                <a href="wrongbook.html" class="block py-2 text-blue-600 font-medium">错题本</a>
+                <a href="about.html" class="block py-2 text-gray-600 hover:text-blue-600">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-8 bg-red-500 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl font-bold">错题本</h1>
+            <p class="text-red-100 mt-2">记录做错的题目，针对性复习</p>
+        </div>
+    </section>
+
+    <section class="py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i class="fa fa-bookmark text-red-600 mr-2"></i>
+                        错题列表
+                    </h2>
+                    <span class="px-3 py-1 bg-red-100 text-red-700 text-sm rounded-full" id="wrongCount">0 道错题</span>
+                </div>
+                
+                <div id="wrongList" class="space-y-4">
+                    <div class="bg-gray-50 rounded-xl p-8 text-center text-gray-500">
+                        <i class="fa fa-check-circle text-4xl mb-2 text-green-500"></i>
+                        <p>太棒了！暂无错题记录</p>
+                        <p class="text-sm mt-1">继续保持，多做练习题巩固知识</p>
+                    </div>
+                </div>
+                
+                <div id="clearAllBtn" class="hidden mt-4">
+                    <button class="px-4 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors">
+                        <i class="fa fa-trash mr-2"></i>清空全部错题
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-lightbulb-o text-yellow-600 mr-2"></i>
+                学习建议
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fa fa-refresh text-blue-600 mr-2"></i>定期复习
+                    </h3>
+                    <p class="text-gray-600 text-sm">建议每周回顾一次错题本，加深对知识点的理解。</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fa fa-target text-green-600 mr-2"></i>针对性练习
+                    </h3>
+                    <p class="text-gray-600 text-sm">根据错题对应的章节，进行更多相关练习。</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fa fa-pencil text-purple-600 mr-2"></i>记录思路
+                    </h3>
+                    <p class="text-gray-600 text-sm">在笔记中记录做错的原因和正确思路，避免重复犯错。</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fa fa-check-circle text-red-600 mr-2"></i>掌握后移除
+                    </h3>
+                    <p class="text-gray-600 text-sm">当你完全掌握某个知识点后，可以删除对应的错题。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i class="fa fa-code text-blue-400"></i>
+                <span class="text-white font-semibold">C语言零基础入门学习网站</span>
+            </div>
+            <p class="text-sm">手把手教你学C语言 | 适合零基础的大学生和转行小白</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        function loadWrongBook() {
+            const wrongBook = JSON.parse(localStorage.getItem('wrongBook') || '[]');
+            const wrongList = document.getElementById('wrongList');
+            const wrongCount = document.getElementById('wrongCount');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            
+            wrongCount.textContent = `${wrongBook.length} 道错题`;
+            
+            if (wrongBook.length === 0) {
+                wrongList.innerHTML = `
+                    <div class="bg-gray-50 rounded-xl p-8 text-center text-gray-500">
+                        <i class="fa fa-check-circle text-4xl mb-2 text-green-500"></i>
+                        <p>太棒了！暂无错题记录</p>
+                        <p class="text-sm mt-1">继续保持，多做练习题巩固知识</p>
+                    </div>
+                `;
+                clearAllBtn.classList.add('hidden');
+                return;
+            }
+            
+            clearAllBtn.classList.remove('hidden');
+            
+            wrongList.innerHTML = wrongBook.map((item, index) => `
+                <div class="wrong-card bg-red-50 rounded-xl p-4 border border-red-100">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="w-6 h-6 bg-red-200 rounded-full flex items-center justify-center text-red-600 text-sm font-bold">${index + 1}</span>
+                                <span class="px-2 py-1 bg-red-200 text-red-700 text-xs rounded">${item.chapter}</span>
+                            </div>
+                            <p class="text-gray-800 mb-2">${item.question}</p>
+                            <p class="text-gray-400 text-sm">添加时间：${item.addedAt}</p>
+                        </div>
+                        <button class="remove-wrong-btn px-3 py-1 bg-red-200 text-red-600 rounded hover:bg-red-300 transition-colors" data-id="${item.id}">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.remove-wrong-btn')) {
+                const id = parseInt(e.target.closest('.remove-wrong-btn').getAttribute('data-id'));
+                const wrongBook = JSON.parse(localStorage.getItem('wrongBook') || '[]');
+                const filteredBook = wrongBook.filter(item => item.id !== id);
+                localStorage.setItem('wrongBook', JSON.stringify(filteredBook));
+                loadWrongBook();
+            }
+            
+            if (e.target.closest('#clearAllBtn')) {
+                if (confirm('确定要清空所有错题吗？')) {
+                    localStorage.removeItem('wrongBook');
+                    loadWrongBook();
+                }
+            }
+        });
+
+        loadWrongBook();
+    </script>
+</body>
+</html>
